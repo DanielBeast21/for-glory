@@ -20,13 +20,16 @@ def init_exercise_db():
         CREATE TABLE IF NOT EXISTS exercises (
             exercise_id INTEGER PRIMARY KEY,
             owner_user_id INTEGER,
-            FOREIGN KEY (owner_user_id) REFERENCES users (user_id),
-
             name TEXT NOT NULL,
             description TEXT,
             equipment TEXT,
             default_min_reps INTEGER,
             default_max_reps INTEGER,
+            is_archived INTEGER NOT NULL DEFAULT 0
+                CHECK (is_archived IN (0, 1)),
+
+            FOREIGN KEY (owner_user_id)
+                REFERENCES users(user_id),
 
             CHECK (
                 default_min_reps IS NULL
@@ -35,10 +38,7 @@ def init_exercise_db():
             ),
 
             CHECK (default_min_reps IS NULL OR default_min_reps > 0),
-            CHECK (default_max_reps IS NULL OR default_max_reps > 0),
-
-            is_archived INTEGER NOT NULL DEFAULT 0
-                CHECK (is_archived IN (0, 1))
+            CHECK (default_max_reps IS NULL OR default_max_reps > 0)
         )
     ''')
 
