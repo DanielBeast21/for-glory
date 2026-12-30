@@ -1,16 +1,12 @@
 from database.connection import get_connection
 
 def init_users_db():
-    conn = get_connection()
-    cursor = conn.cursor()
+    with get_connection() as conn:
+        cursor = conn.cursor()
 
-    # Users table
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS users (
-            user_id INTEGER PRIMARY KEY,
-            display_name TEXT NOT NULL
-        )
-    ''')
-
-    conn.commit()
-    conn.close()
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS users (
+                user_id INTEGER PRIMARY KEY,
+                display_name TEXT NOT NULL
+            )
+        ''')
