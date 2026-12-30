@@ -1,4 +1,9 @@
 import sqlite3
+from database.users import init_users_db
+from database.exercises import init_exercise_db
+
+init_users_db()
+init_exercise_db()
 
 conn = sqlite3.connect("data/health_dashboard.db")
 cursor = conn.cursor()
