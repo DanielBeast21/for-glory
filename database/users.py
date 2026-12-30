@@ -1,9 +1,7 @@
-import sqlite3
-
-DB_FILE = "data/health_dashboard.db"
+from database.connection import get_connection
 
 def init_users_db():
-    conn = sqlite3.connect(DB_FILE)
+    conn = get_connection()
     cursor = conn.cursor()
 
     # Users table

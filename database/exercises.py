@@ -1,10 +1,7 @@
-import sqlite3
-
-DB_FILE = "data/health_dashboard.db"
+from database.connection import get_connection
 
 def init_exercise_db():
-    conn = sqlite3.connect(DB_FILE)
-    conn.execute("PRAGMA foreign_keys = ON")
+    conn = get_connection()
     cursor = conn.cursor()
 
     # Muscle Groups table

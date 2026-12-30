@@ -3,14 +3,11 @@
 
 from renpho import RenphoClient
 import os
-import sqlite3
 import pandas as pd
-
-# Database stuff
-DB_FILE = "data/health_dashboard.db"
+from database.connection import get_connection
 
 def init_weight_db():
-    conn = sqlite3.connect(DB_FILE)
+    conn = get_connection()
     cursor = conn.cursor()
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS weight_logs (
@@ -25,7 +22,7 @@ def init_weight_db():
 
 def load_weight_data():
     """Reads the SQLite database"""
-    conn = sqlite3.connect(DB_FILE)
+    conn = get_connection()
     df = pd.read_sql_query("SELECT * FROM weight_logs ORDER BY date ASC", conn)
     conn.close()
     return df
@@ -33,7 +30,7 @@ def load_weight_data():
 # Renpho connection
 def sync_renpho_to_db():
     init_weight_db()
-    conn = sqlite3.connect(DB_FILE)
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("SELECT date FROM weight_logs")
