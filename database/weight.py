@@ -26,7 +26,6 @@ def load_weight_data():
 
 # Renpho connection
 def sync_renpho_to_db():
-    init_weight_db()
 
     # connect to renpho health api
     renpho_email = os.getenv("RENPHO_EMAIL")

@@ -1,9 +1,7 @@
 from database.connection import get_connection
-from database.users import init_users_db
-from database.exercises import init_exercise_db
+from database.init_db import init_database
 
-init_users_db()
-init_exercise_db()
+init_database()
 
 with get_connection() as conn:
     cursor = conn.cursor()

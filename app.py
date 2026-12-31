@@ -1,8 +1,6 @@
 import streamlit as st
 from dotenv import load_dotenv
-
-import sys
-print(sys.executable)
+from database.init_db import init_database
 
 # Pages
 from pages.dashboard import dashboard
@@ -11,6 +9,11 @@ from pages.lift_planner import lift_planner
 from pages.lift_log import lift_log
 
 load_dotenv()
+
+# database init
+if "db_initialized" not in st.session_state:
+    init_database()
+    st.session_state.db_initialized = True
 
 dash = st.Page(dashboard, title="Overview", default=True)
 weight = st.Page(weight_log_page, title="Weight history")
