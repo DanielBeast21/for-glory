@@ -1,0 +1,38 @@
+[
+    {
+        "exercise_key": "incline_db_press",
+        "name": "Incline Dumbbell Press",
+        "description": "Incline pressing movement using dumbbells.",
+        "equipment": "Dumbbell",
+        "default_min_reps": 6,
+        "default_max_reps": 12,
+        "muscles": {
+            "primary": ["Chest"],
+            "secondary": ["Shoulders", "Triceps"]
+        }
+    },
+    {
+        "exercise_key": "pec_fly",
+        "name": "Pec Fly",
+        "description": "Chest isolation movement using a pec deck.",
+        "equipment": "Machine",
+        "default_min_reps": 8,
+        "default_max_reps": 14,
+        "muscles": {
+            "primary": ["Chest"],
+            "secondary": ["Shoulders"]
+        }
+    },
+    {
+        "exercise_key": "db_bicep_curl",
+        "name": "Dumbbell Bicep Curl",
+        "description": "Elbow flexion using dumbbells.",
+        "equipment": "Dumbbell",
+        "default_min_reps": 8,
+        "default_max_reps": 12,
+        "muscles": {
+            "primary": ["Biceps"],
+            "secondary": ["Forearms"]
+        }
+    }
+]

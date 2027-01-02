@@ -1,4 +1,6 @@
 from database.connection import get_connection
+from pathlib import Path
+import json
 
 def init_exercise_db():
     with get_connection() as conn:
@@ -16,6 +18,7 @@ def init_exercise_db():
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS exercises (
                 exercise_id INTEGER PRIMARY KEY,
+                exercise_key TEXT UNIQUE,
                 owner_user_id INTEGER,
                 name TEXT NOT NULL,
                 description TEXT,
@@ -35,7 +38,11 @@ def init_exercise_db():
                 ),
 
                 CHECK (default_min_reps IS NULL OR default_min_reps > 0),
-                CHECK (default_max_reps IS NULL OR default_max_reps > 0)
+                CHECK (default_max_reps IS NULL OR default_max_reps > 0),
+
+                CHECK (
+                    (owner_user_id IS NULL AND exercise_key IS NOT NULL) OR (owner_user_id IS NOT NULL AND exercise_key IS NULL)
+                    ) 
             )
         ''')
 
@@ -72,3 +79,25 @@ def init_exercise_db():
                 ('Calves'),
                 ('Abs')
         ''')
+
+def load_exercise_seeds() -> list[dict]:
+    filepath = Path(__file__).resolve().parent.parent / "seeds" / "exercises.json"
+    with filepath.open("r", encoding="utf-8") as file:
+        return json.load(file)
+
+def seed_exercises() -> None:
+    content = load_exercise_seeds()
+    with get_connection() as conn:
+        cursor = conn.cursor()
+
+        for exercise in content:
+            cursor.execute('''
+                INSERT INTO exercises (exercise_key, name, description, equipment, default_min_reps, default_max_reps)
+                VALUES (:exercise_key, :name, :description, :equipment, :default_min_reps, :default_max_reps)
+                ON CONFLICT(exercise_key) DO UPDATE SET
+                    name = excluded.name,
+                    description = excluded.description,
+                    equipment = excluded.equipment,
+                    default_min_reps = excluded.default_min_reps,
+                    default_max_reps = excluded.default_max_reps
+                ''', exercise)
